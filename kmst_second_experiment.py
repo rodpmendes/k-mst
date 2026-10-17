@@ -4,8 +4,11 @@ Curvature-aware k-MST clustering for nonlinear data
 
 Second set of experiments
 
-Author: Alexandre L. M. Levada
-
+Author: 
+    Rodrigo P. Mendes
+    Gustavo H. Chavari
+    Alexandre L. M. Levada
+    
 """
 import time
 import warnings

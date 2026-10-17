@@ -1,0 +1,251 @@
+k-MST sampling stability experiment
+Script: kmst_sampling_stability.py
+Files:  E:\HD\UFSCar\2026\Artigo 5\k-mst - 2nd revision\sampling_stability\k-mst-lab - 3\sampling_stability\files\kmst_sampling_stability
+Log:    E:\HD\UFSCar\2026\Artigo 5\k-mst - 2nd revision\sampling_stability\k-mst-lab - 3\sampling_stability\files\kmst_sampling_stability\kmst_sampling_stability_execution_log.txt
+CSV:    E:\HD\UFSCar\2026\Artigo 5\k-mst - 2nd revision\sampling_stability\k-mst-lab - 3\sampling_stability\files\kmst_sampling_stability\kmst_sampling_stability_results.csv
+Datasets: 1
+Stability seeds: 30
+Article reference seed: 42
+Seed 42 is stored in the CSV as article_reference and should not be included in the 30-seed stability summary.
+
+
+==========================================================================================
+DATASET 01/1: pendigits
+==========================================================================================
+Sampling fraction = 0.50 | stability seeds = 30 | article reference seed = 42
+Loading complete dataset once...
+Dataset loaded.
+
+[pendigits] SEED 01/31 = 21066 (stability)
+  File "C:\Users\rodpm\AppData\Local\Programs\Python\Python310\lib\site-packages\joblib\externals\loky\backend\context.py", line 257, in _count_physical_cores
+    cpu_info = subprocess.run(
+  File "C:\Users\rodpm\AppData\Local\Programs\Python\Python310\lib\subprocess.py", line 501, in run
+    with Popen(*popenargs, **kwargs) as process:
+  File "C:\Users\rodpm\AppData\Local\Programs\Python\Python310\lib\subprocess.py", line 966, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Users\rodpm\AppData\Local\Programs\Python\Python310\lib\subprocess.py", line 1435, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+  File "c:\Users\rodpm\.vscode\extensions\ms-python.debugpy-2026.6.0-win32-x64\bundled\libs\debugpy\_vendored\pydevd\_pydev_bundle\pydev_monkey.py", line 911, in new_CreateProcess
+    return getattr(_subprocess, original_name)(app_name, cmd_line, *args)
+N = 5496 | M = 16 | C = 10 | K = 12
+Euclidean MST: ARI=0.557309, AMI=0.726977, FM=0.612524, VM=0.727885
+k-MST: ARI=0.583683, AMI=0.740548, FM=0.635074, VM=0.741406
+Delta (k-MST - Euclidean): ARI=+0.026374, AMI=+0.013570, FM=+0.022550, VM=+0.013521
+Elapsed for seed=21066: 2550.0400 s
+
+[pendigits] SEED 02/31 = 88803 (stability)
+N = 5496 | M = 16 | C = 10 | K = 12
+Euclidean MST: ARI=0.663958, AMI=0.773693, FM=0.699620, VM=0.774428
+k-MST: ARI=0.504001, AMI=0.715462, FM=0.575645, VM=0.716423
+Delta (k-MST - Euclidean): ARI=-0.159957, AMI=-0.058231, FM=-0.123975, VM=-0.058006
+Elapsed for seed=88803: 3003.8848 s
+
+[pendigits] SEED 03/31 = 38106 (stability)
+N = 5496 | M = 16 | C = 10 | K = 12
+Euclidean MST: ARI=0.695522, AMI=0.808100, FM=0.728420, VM=0.808725
+k-MST: ARI=0.518851, AMI=0.720755, FM=0.589224, VM=0.721703
+Delta (k-MST - Euclidean): ARI=-0.176671, AMI=-0.087344, FM=-0.139196, VM=-0.087022
+Elapsed for seed=38106: 2884.2120 s
+
+[pendigits] SEED 04/31 = 81104 (stability)
+N = 5496 | M = 16 | C = 10 | K = 12
+Euclidean MST: ARI=0.586404, AMI=0.760064, FM=0.636936, VM=0.760857
+k-MST: ARI=0.548209, AMI=0.758229, FM=0.613664, VM=0.759044
+Delta (k-MST - Euclidean): ARI=-0.038195, AMI=-0.001835, FM=-0.023272, VM=-0.001813
+Elapsed for seed=81104: 2829.8456 s
+
+[pendigits] SEED 05/31 = 2530 (stability)
+N = 5496 | M = 16 | C = 10 | K = 12
+Euclidean MST: ARI=0.593422, AMI=0.750777, FM=0.643743, VM=0.751603
+k-MST: ARI=0.631594, AMI=0.772894, FM=0.677463, VM=0.773644
+Delta (k-MST - Euclidean): ARI=+0.038172, AMI=+0.022116, FM=+0.033720, VM=+0.022041
+Elapsed for seed=2530: 3044.4016 s
+
+[pendigits] SEED 06/31 = 82417 (stability)
+N = 5496 | M = 16 | C = 10 | K = 12
+Euclidean MST: ARI=0.592769, AMI=0.766706, FM=0.643502, VM=0.767478
+k-MST: ARI=0.478122, AMI=0.669251, FM=0.545677, VM=0.670362
+Delta (k-MST - Euclidean): ARI=-0.114647, AMI=-0.097455, FM=-0.097824, VM=-0.097116
+Elapsed for seed=82417: 2832.2630 s
+
+[pendigits] SEED 07/31 = 9436 (stability)
+N = 5496 | M = 16 | C = 10 | K = 12
+Euclidean MST: ARI=0.617434, AMI=0.769189, FM=0.664972, VM=0.769952
+k-MST: ARI=0.589060, AMI=0.747275, FM=0.639245, VM=0.748110
+Delta (k-MST - Euclidean): ARI=-0.028374, AMI=-0.021914, FM=-0.025727, VM=-0.021842
+Elapsed for seed=9436: 2639.0697 s
+
+[pendigits] SEED 08/31 = 49625 (stability)
+N = 5496 | M = 16 | C = 10 | K = 12
+Euclidean MST: ARI=0.541904, AMI=0.717091, FM=0.601742, VM=0.718036
+k-MST: ARI=0.721209, AMI=0.812282, FM=0.750475, VM=0.812890
+Delta (k-MST - Euclidean): ARI=+0.179304, AMI=+0.095191, FM=+0.148732, VM=+0.094854
+Elapsed for seed=49625: 2460.6357 s
+
+[pendigits] SEED 09/31 = 99818 (stability)
+N = 5496 | M = 16 | C = 10 | K = 12
+Euclidean MST: ARI=0.675669, AMI=0.788505, FM=0.709712, VM=0.789191
+k-MST: ARI=0.602352, AMI=0.749443, FM=0.649725, VM=0.750268
+Delta (k-MST - Euclidean): ARI=-0.073316, AMI=-0.039062, FM=-0.059987, VM=-0.038923
+Elapsed for seed=99818: 2504.6775 s
+
+[pendigits] SEED 10/31 = 71019 (stability)
+N = 5496 | M = 16 | C = 10 | K = 12
+Euclidean MST: ARI=0.635985, AMI=0.786446, FM=0.680515, VM=0.787151
+k-MST: ARI=0.620553, AMI=0.765715, FM=0.668426, VM=0.766491
+Delta (k-MST - Euclidean): ARI=-0.015431, AMI=-0.020731, FM=-0.012089, VM=-0.020660
+Elapsed for seed=71019: 2708.1472 s
+
+[pendigits] SEED 11/31 = 89624 (stability)
+N = 5496 | M = 16 | C = 10 | K = 12
+Euclidean MST: ARI=0.600337, AMI=0.757405, FM=0.650263, VM=0.758209
+k-MST: ARI=0.542968, AMI=0.712517, FM=0.597256, VM=0.713466
+Delta (k-MST - Euclidean): ARI=-0.057369, AMI=-0.044887, FM=-0.053007, VM=-0.044743
+Elapsed for seed=89624: 2690.7676 s
+
+[pendigits] SEED 12/31 = 30525 (stability)
+N = 5496 | M = 16 | C = 10 | K = 12
+Euclidean MST: ARI=0.620200, AMI=0.777325, FM=0.666072, VM=0.778059
+k-MST: ARI=0.588331, AMI=0.760957, FM=0.639151, VM=0.761747
+Delta (k-MST - Euclidean): ARI=-0.031868, AMI=-0.016368, FM=-0.026922, VM=-0.016312
+Elapsed for seed=30525: 2783.3216 s
+
+[pendigits] SEED 13/31 = 16490 (stability)
+N = 5496 | M = 16 | C = 10 | K = 12
+Euclidean MST: ARI=0.623482, AMI=0.770820, FM=0.671528, VM=0.771580
+k-MST: ARI=0.594432, AMI=0.727836, FM=0.639253, VM=0.728726
+Delta (k-MST - Euclidean): ARI=-0.029050, AMI=-0.042985, FM=-0.032275, VM=-0.042854
+Elapsed for seed=16490: 2832.1008 s
+
+[pendigits] SEED 14/31 = 55234 (stability)
+N = 5496 | M = 16 | C = 10 | K = 12
+Euclidean MST: ARI=0.566614, AMI=0.738587, FM=0.619955, VM=0.739452
+k-MST: ARI=0.521098, AMI=0.697463, FM=0.578428, VM=0.698461
+Delta (k-MST - Euclidean): ARI=-0.045516, AMI=-0.041124, FM=-0.041527, VM=-0.040991
+Elapsed for seed=55234: 2786.7668 s
+
+[pendigits] SEED 15/31 = 90948 (stability)
+N = 5496 | M = 16 | C = 10 | K = 12
+Euclidean MST: ARI=0.540641, AMI=0.737358, FM=0.604199, VM=0.738238
+k-MST: ARI=0.612748, AMI=0.745403, FM=0.660867, VM=0.746247
+Delta (k-MST - Euclidean): ARI=+0.072106, AMI=+0.008045, FM=+0.056668, VM=+0.008009
+Elapsed for seed=90948: 2591.3124 s
+
+[pendigits] SEED 16/31 = 56536 (stability)
+N = 5496 | M = 16 | C = 10 | K = 12
+Euclidean MST: ARI=0.574662, AMI=0.747617, FM=0.628388, VM=0.748454
+k-MST: ARI=0.601623, AMI=0.728948, FM=0.643957, VM=0.729830
+Delta (k-MST - Euclidean): ARI=+0.026961, AMI=-0.018669, FM=+0.015569, VM=-0.018624
+Elapsed for seed=56536: 2538.0926 s
+
+[pendigits] SEED 17/31 = 99406 (stability)
+N = 5496 | M = 16 | C = 10 | K = 12
+Euclidean MST: ARI=0.635838, AMI=0.775171, FM=0.679574, VM=0.775911
+k-MST: ARI=0.521382, AMI=0.686365, FM=0.578143, VM=0.687400
+Delta (k-MST - Euclidean): ARI=-0.114455, AMI=-0.088806, FM=-0.101432, VM=-0.088511
+Elapsed for seed=99406: 2481.4766 s
+
+[pendigits] SEED 18/31 = 82184 (stability)
+N = 5496 | M = 16 | C = 10 | K = 12
+Euclidean MST: ARI=0.563913, AMI=0.725404, FM=0.617138, VM=0.726313
+k-MST: ARI=0.519794, AMI=0.707030, FM=0.581502, VM=0.708007
+Delta (k-MST - Euclidean): ARI=-0.044118, AMI=-0.018374, FM=-0.035636, VM=-0.018306
+Elapsed for seed=82184: 2469.3633 s
+
+[pendigits] SEED 19/31 = 5725 (stability)
+N = 5496 | M = 16 | C = 10 | K = 12
+Euclidean MST: ARI=0.540504, AMI=0.746653, FM=0.606076, VM=0.747509
+k-MST: ARI=0.512543, AMI=0.731387, FM=0.584683, VM=0.732298
+Delta (k-MST - Euclidean): ARI=-0.027961, AMI=-0.015267, FM=-0.021393, VM=-0.015211
+Elapsed for seed=5725: 2470.9087 s
+
+[pendigits] SEED 20/31 = 32235 (stability)
+N = 5496 | M = 16 | C = 10 | K = 12
+Euclidean MST: ARI=0.521248, AMI=0.714713, FM=0.586825, VM=0.715673
+k-MST: ARI=0.482404, AMI=0.678281, FM=0.552711, VM=0.679368
+Delta (k-MST - Euclidean): ARI=-0.038844, AMI=-0.036432, FM=-0.034115, VM=-0.036304
+Elapsed for seed=32235: 2453.5579 s
+
+[pendigits] SEED 21/31 = 94677 (stability)
+N = 5496 | M = 16 | C = 10 | K = 12
+Euclidean MST: ARI=0.591361, AMI=0.761410, FM=0.644098, VM=0.762203
+k-MST: ARI=0.540312, AMI=0.706818, FM=0.596625, VM=0.707788
+Delta (k-MST - Euclidean): ARI=-0.051048, AMI=-0.054592, FM=-0.047474, VM=-0.054415
+Elapsed for seed=94677: 2432.1093 s
+
+[pendigits] SEED 22/31 = 22320 (stability)
+N = 5496 | M = 16 | C = 10 | K = 12
+Euclidean MST: ARI=0.526212, AMI=0.717111, FM=0.588761, VM=0.718057
+k-MST: ARI=0.508685, AMI=0.725770, FM=0.584540, VM=0.726707
+Delta (k-MST - Euclidean): ARI=-0.017526, AMI=+0.008659, FM=-0.004220, VM=+0.008650
+Elapsed for seed=22320: 2481.3546 s
+
+[pendigits] SEED 23/31 = 58991 (stability)
+N = 5496 | M = 16 | C = 10 | K = 12
+Euclidean MST: ARI=0.615732, AMI=0.781296, FM=0.665570, VM=0.782021
+k-MST: ARI=0.571228, AMI=0.742383, FM=0.625406, VM=0.743237
+Delta (k-MST - Euclidean): ARI=-0.044504, AMI=-0.038912, FM=-0.040164, VM=-0.038784
+Elapsed for seed=58991: 2445.0524 s
+
+[pendigits] SEED 24/31 = 27071 (stability)
+N = 5496 | M = 16 | C = 10 | K = 12
+Euclidean MST: ARI=0.686172, AMI=0.800064, FM=0.719105, VM=0.800712
+k-MST: ARI=0.682043, AMI=0.783242, FM=0.715480, VM=0.783945
+Delta (k-MST - Euclidean): ARI=-0.004129, AMI=-0.016822, FM=-0.003625, VM=-0.016767
+Elapsed for seed=27071: 2514.3351 s
+
+[pendigits] SEED 25/31 = 20484 (stability)
+N = 5496 | M = 16 | C = 10 | K = 12
+Euclidean MST: ARI=0.570465, AMI=0.742555, FM=0.623148, VM=0.743405
+k-MST: ARI=0.563772, AMI=0.729131, FM=0.617385, VM=0.730027
+Delta (k-MST - Euclidean): ARI=-0.006693, AMI=-0.013424, FM=-0.005763, VM=-0.013378
+Elapsed for seed=20484: 2410.4180 s
+
+[pendigits] SEED 26/31 = 90853 (stability)
+N = 5496 | M = 16 | C = 10 | K = 12
+Euclidean MST: ARI=0.550764, AMI=0.722991, FM=0.606868, VM=0.723909
+k-MST: ARI=0.624586, AMI=0.737489, FM=0.664349, VM=0.738341
+Delta (k-MST - Euclidean): ARI=+0.073822, AMI=+0.014498, FM=+0.057481, VM=+0.014433
+Elapsed for seed=90853: 2429.1626 s
+
+[pendigits] SEED 27/31 = 73071 (stability)
+N = 5496 | M = 16 | C = 10 | K = 12
+Euclidean MST: ARI=0.630426, AMI=0.785220, FM=0.677650, VM=0.785932
+k-MST: ARI=0.610711, AMI=0.753884, FM=0.654993, VM=0.754691
+Delta (k-MST - Euclidean): ARI=-0.019715, AMI=-0.031336, FM=-0.022657, VM=-0.031241
+Elapsed for seed=73071: 2415.3507 s
+
+[pendigits] SEED 28/31 = 93858 (stability)
+N = 5496 | M = 16 | C = 10 | K = 12
+Euclidean MST: ARI=0.578199, AMI=0.739844, FM=0.628944, VM=0.740703
+k-MST: ARI=0.571854, AMI=0.728840, FM=0.621984, VM=0.729732
+Delta (k-MST - Euclidean): ARI=-0.006345, AMI=-0.011004, FM=-0.006960, VM=-0.010971
+Elapsed for seed=93858: 2448.9445 s
+
+[pendigits] SEED 29/31 = 16319 (stability)
+N = 5496 | M = 16 | C = 10 | K = 12
+Euclidean MST: ARI=0.607335, AMI=0.750511, FM=0.653899, VM=0.751331
+k-MST: ARI=0.562921, AMI=0.711579, FM=0.617215, VM=0.712538
+Delta (k-MST - Euclidean): ARI=-0.044415, AMI=-0.038931, FM=-0.036684, VM=-0.038793
+Elapsed for seed=16319: 2466.8226 s
+
+[pendigits] SEED 30/31 = 54840 (stability)
+N = 5496 | M = 16 | C = 10 | K = 12
+Euclidean MST: ARI=0.581400, AMI=0.750622, FM=0.631986, VM=0.751447
+k-MST: ARI=0.555203, AMI=0.716619, FM=0.611508, VM=0.717563
+Delta (k-MST - Euclidean): ARI=-0.026197, AMI=-0.034003, FM=-0.020479, VM=-0.033884
+Elapsed for seed=54840: 2446.3390 s
+
+[pendigits] SEED 31/31 = 42 (article_reference)
+N = 5496 | M = 16 | C = 10 | K = 12
+Euclidean MST: ARI=0.594520, AMI=0.750599, FM=0.644685, VM=0.751425
+k-MST: ARI=0.516773, AMI=0.725112, FM=0.585981, VM=0.726042
+Delta (k-MST - Euclidean): ARI=-0.077747, AMI=-0.025486, FM=-0.058704, VM=-0.025383
+Elapsed for seed=42: 2415.9361 s
+
+==========================================================================================
+EXPERIMENT FINISHED
+Total elapsed time: 80484.45 s
+Results CSV: E:\HD\UFSCar\2026\Artigo 5\k-mst - 2nd revision\sampling_stability\k-mst-lab - 3\sampling_stability\files\kmst_sampling_stability\kmst_sampling_stability_results.csv
+Execution log: E:\HD\UFSCar\2026\Artigo 5\k-mst - 2nd revision\sampling_stability\k-mst-lab - 3\sampling_stability\files\kmst_sampling_stability\kmst_sampling_stability_execution_log.txt
+==========================================================================================
