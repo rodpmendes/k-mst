@@ -8,9 +8,16 @@ Author:
     Rodrigo P. Mendes
     Gustavo H. Chavari
     Alexandre L. M. Levada
-    
+    Michel F. C. Haddad
 """
 import time
+import datetime
+import platform
+import os
+import psutil
+import sklearn
+from importlib.metadata import version
+from logger import Logger
 import warnings
 import matplotlib as mpl
 import numpy as np
@@ -250,233 +257,338 @@ def plot_graph(G, target, layout='spring', pos=0):
 ##############################################
 ############# Data loading
 ##############################################
-X = skdata.load_iris()
-#X = skdata.fetch_openml(name='mfeat-karhunen', version=1)
-#X = skdata.fetch_openml(name='mfeat-morphological', version=1)
-#X = skdata.fetch_openml(name='mfeat-zernike', version=1)
-#X = skdata.fetch_openml(name='energy-efficiency', version=1) 
-#X = skdata.fetch_openml(name='spectrometer', version=1)
-#X = skdata.fetch_openml(name='arrhythmia', version=1)   
-#X = skdata.fetch_openml(name='seeds', version=1)
-#X = skdata.fetch_openml(name='Lung', version=1)
-#X = skdata.fetch_openml(name='soybean', version=1)
-#X = skdata.fetch_openml(name='user-knowledge', version=1)
-#X = skdata.fetch_openml(name='steel-plates-fault', version=3)
-#X = skdata.fetch_openml(name='zoo', version=1)  
-#X = skdata.fetch_openml(name='GLI', version=1)
-#X = skdata.fetch_openml(name='SRBCT', version=1)
-#X = skdata.fetch_openml(name='AP_Breast_Kidney', version=1)
-#X = skdata.fetch_openml(name='AP_Uterus_Kidney', version=1)
-#X = skdata.fetch_openml(name='AP_Omentum_Kidney', version=1)
-#X = skdata.fetch_openml(name='AP_Colon_Kidney', version=1)
-#X = skdata.fetch_openml(name='AP_Colon_Prostate', version=1)
-#X = skdata.fetch_openml(name='AP_Prostate_Kidney', version=1)
-#X = skdata.fetch_openml(name='satimage', version=1)
-#X = skdata.fetch_openml(name='letter', version=1)
-#X = skdata.fetch_openml(name='page-blocks', version=1)
-#X = skdata.fetch_openml(name='coil-20', version=1)
-#X = skdata.fetch_openml(name='cnae-9', version=1)
-#X = skdata.fetch_openml(name='11_Tumors', version=1)
-#X = skdata.fetch_openml(name='UMIST_Faces_Cropped', version=1)    
-#X = skdata.fetch_openml(name='tr41.wc', version=1)
-#X = skdata.fetch_openml(name='artificial-characters', version=1)
-#X = skdata.fetch_openml(name='semeion', version=1)
-#X = skdata.fetch_openml(name='texture', version=1)
+datasets = [
+    ('iris', None),
+    ('mfeat-karhunen', 1),
+    ('mfeat-morphological', 1),
+    ('mfeat-zernike', 1),
+    ('energy-efficiency', 1),
+    ('spectrometer', 1),
+    ('arrhythmia', 1),
+    ('seeds', 1),
+    ('Lung', 1),
+    ('soybean', 1),
+    ('user-knowledge', 1),
+    ('steel-plates-fault', 3),
+    ('zoo', 1),
+    ('GLI', 1),
+    ('SRBCT', 1),
+    ('AP_Breast_Kidney', 1),
+    ('AP_Uterus_Kidney', 1),
+    ('AP_Omentum_Kidney', 1),
+    ('AP_Colon_Kidney', 1),
+    ('AP_Colon_Prostate', 1),
+    ('AP_Prostate_Kidney', 1),
+    ('satimage', 1),
+    ('letter', 1),
+    ('page-blocks', 1),
+    ('coil-20', 1),
+    ('cnae-9', 1),
+    ('11_Tumors', 1),
+    ('UMIST_Faces_Cropped', 1),
+    ('tr41.wc', 1),
+    ('artificial-characters', 1),
+    ('semeion', 1),
+    ('texture', 1),
+]
 
-dados = X['data']
-target = X['target']  
-
-if 'details' in X.keys():
-    if X['details']['name'][:3] == 'AP_':
-        dados = umap.UMAP(n_components=100, random_state=42).fit_transform(dados)
-    elif X['details']['name'] == 'UMIST_Faces_Cropped':
-        dados = umap.UMAP(n_components=50, random_state=42).fit_transform(dados)
-    elif X['details']['name'] == 'GLI':
-        dados = umap.UMAP(n_components=80, random_state=42).fit_transform(dados)
-    elif X['details']['name'] == 'SRBCT':
-        dados = umap.UMAP(n_components=80, random_state=42).fit_transform(dados)
-    elif X['details']['name'] == 'Lung':        
-        dados = umap.UMAP(n_components=50, random_state=42).fit_transform(dados)
-    elif X['details']['name'] == 'artificial-characters':
-        dados, _, target, _ = train_test_split(dados, target, train_size=0.5, random_state=42)
-    elif X['details']['name'][-2:] == 'wc':
-        dados = umap.UMAP(n_components=100, random_state=42).fit_transform(dados)
-    elif X['details']['name'] == 'coil-20':
-        dados = umap.UMAP(n_components=100, random_state=42).fit_transform(dados)
-    elif X['details']['name'] == 'cnae-9':
-        dados = umap.UMAP(n_components=100, random_state=42).fit_transform(dados)
-    elif X['details']['name'] == 'satimage':
-        dados, _, target, _ = train_test_split(dados, target, train_size=0.5, random_state=42)
-    elif X['details']['name'] == 'leukemia':
-        dados = umap.UMAP(n_components=70, random_state=42).fit_transform(dados)
-    elif X['details']['name'] == 'letter':
-        dados, _, target, _ = train_test_split(dados, target, train_size=0.25, random_state=42)
-
-n = dados.shape[0]
-m = dados.shape[1]
-c = len(np.unique(target))
-k = round(np.log2(n))
-
-print('N = ', n)
-print('M = ', m)
-print('C = ', c)
-print('K = ', k)
+logger = Logger("results_second_experiment", extra_columns=[
+    "original_n_features", "curvature_n_features", "umap_used",
+    "dataset_version", "umap_learn_version", "kmeans_fit_elapsed"
+])
+umap_version = version("umap-learn")
+print("Experimental environment")
+print("---------------------------------------")
+print("Python:", platform.python_version())
+print("Operating system:", platform.platform())
+print("Processor:", platform.processor())
+print("Logical CPUs:", os.cpu_count())
+print("Total RAM (GiB):", psutil.virtual_memory().total / (1024 ** 3))
+print("NumPy:", np.__version__)
+print("SciPy:", scipy.__version__)
+print("Scikit-learn:", sklearn.__version__)
+print("NetworkX:", nx.__version__)
+print("umap-learn:", umap_version)
 print()
 
-# Sparse matrix (for some high dimensional datasets)
-if type(dados) == scipy.sparse._csr.csr_matrix:
-    dados = dados.todense()
-    dados = np.asarray(dados)
-else:
-	# Treat categorical features
-	if not isinstance(dados, np.ndarray):
-		cat_cols = dados.select_dtypes(['category']).columns
-		dados[cat_cols] = dados[cat_cols].apply(lambda x: x.cat.codes)
-		dados = dados.to_numpy()
-le = LabelEncoder()
-le.fit(target)
-target = le.transform(target)
+for dataset_index, (dataset_name, v) in enumerate(datasets, start=1):
+    timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    results = dict(timestamp=timestamp, dataset_index=dataset_index,
+                   dataset_name=dataset_name, dataset_version=v,
+                   umap_learn_version=umap_version, status="OK", error="")
+    stages = {}
+    algorithms = {}
+    try:
+        print(f"\nProcessing {dataset_name}...")
+        if dataset_name == 'iris':
+            X = skdata.load_iris()
+        else:
+            X = skdata.fetch_openml(name=dataset_name, version=v)
 
-# Remove nan's
-dados = np.nan_to_num(dados)
+        dados = X['data']
+        target = X['target']
 
-# Data standardization (to deal with variables having different units/scales)
-dados = preprocessing.scale(dados)
-# Computes the local curvatures
-curvatures = Curvature_Estimation(dados, k)
-# Normalize the curvatures
-K = normalize(curvatures)
-# Build the KNN graph
-kNN = build_KNN_Graph(dados, k)
-# Save a copy of the original k-NN graph
-G = kNN.copy()
+        results["original_n_features"] = dados.shape[1]
+        results["umap_used"] = False
+        logger.start_monitor()
+        if 'details' in X.keys():
+            if X['details']['name'][:3] == 'AP_':
+                dados = umap.UMAP(n_components=100, random_state=42).fit_transform(dados)
+                results["umap_used"] = True
+            elif X['details']['name'] == 'UMIST_Faces_Cropped':
+                dados = umap.UMAP(n_components=50, random_state=42).fit_transform(dados)
+                results["umap_used"] = True
+            elif X['details']['name'] == 'GLI':
+                dados = umap.UMAP(n_components=80, random_state=42).fit_transform(dados)
+                results["umap_used"] = True
+            elif X['details']['name'] == 'SRBCT':
+                dados = umap.UMAP(n_components=80, random_state=42).fit_transform(dados)
+                results["umap_used"] = True
+            elif X['details']['name'] == 'Lung':
+                dados = umap.UMAP(n_components=50, random_state=42).fit_transform(dados)
+                results["umap_used"] = True
+            elif X['details']['name'] == 'artificial-characters':
+                dados, _, target, _ = train_test_split(dados, target, train_size=0.5, random_state=42)
+            elif X['details']['name'][-2:] == 'wc':
+                dados = umap.UMAP(n_components=100, random_state=42).fit_transform(dados)
+                results["umap_used"] = True
+            elif X['details']['name'] == 'coil-20':
+                dados = umap.UMAP(n_components=100, random_state=42).fit_transform(dados)
+                results["umap_used"] = True
+            elif X['details']['name'] == 'cnae-9':
+                dados = umap.UMAP(n_components=100, random_state=42).fit_transform(dados)
+                results["umap_used"] = True
+            elif X['details']['name'] == 'satimage':
+                dados, _, target, _ = train_test_split(dados, target, train_size=0.5, random_state=42)
+            elif X['details']['name'] == 'leukemia':
+                dados = umap.UMAP(n_components=70, random_state=42).fit_transform(dados)
+                results["umap_used"] = True
+            elif X['details']['name'] == 'letter':
+                dados, _, target, _ = train_test_split(dados, target, train_size=0.25, random_state=42)
 
-# Compute the regular Euclidean MST
-T_mst = nx.minimum_spanning_tree(G)
+        n = dados.shape[0]
+        m = dados.shape[1]
+        c = len(np.unique(target))
+        k = round(np.log2(n))
 
-# Create the k-graph
-# Weight the edges with the sum of the curvatures of the end vertices
-for u, v, d in G.edges(data=True):
-	d['weight'] *= (K[u] + K[v])
+        results.update(n_samples=n, n_features=m, n_classes=c, nn=k)
+        results["curvature_n_features"] = 25 if m > 50 else m
 
-# Compute the MST (minimum curvature tree)
-T_min = nx.minimum_spanning_tree(G)
+        # Sparse matrix (for some high dimensional datasets)
+        if type(dados) == scipy.sparse._csr.csr_matrix:
+            dados = dados.todense()
+            dados = np.asarray(dados)
+        else:
+            # Treat categorical features
+            if not isinstance(dados, np.ndarray):
+                cat_cols = dados.select_dtypes(['category']).columns
+                dados[cat_cols] = dados[cat_cols].apply(lambda x: x.cat.codes)
+                dados = dados.to_numpy()
+        le = LabelEncoder()
+        le.fit(target)
+        target = le.transform(target)
 
-filename = "results.txt"
-line = ''
+        # Remove nan's
+        dados = np.nan_to_num(dados)
 
-# Open the file in 'w' (write) mode. This will overwrite the file if it exists.
-with open(filename, 'w') as f:
-    
+        # Data standardization (to deal with variables having different units/scales)
+        dados = preprocessing.scale(dados)
+        stages["preprocessing"] = logger.stop_monitor()
 
-    #########################################
-    # Execution of Spectral clustering 
-    #########################################
-    inicio = time.time()
-    spectral = SpectralClustering(n_clusters=c, affinity='nearest_neighbors').fit(dados)
-    #spectral = SpectralClustering(n_clusters=c).fit(dados)
-    fim = time.time()
-    print()
-    print('Spectral Clustering')
-    print('---------------------')
-    print('Elapsed time: %.4f' %(fim - inicio))
-    print()
-    ari = adjusted_rand_score(target, spectral.labels_)
-    print('Rand index: %.4f' %ari)
-    mi = adjusted_mutual_info_score(target, spectral.labels_)
-    print('Mutual information: %.4f' %mi)
-    fm = fowlkes_mallows_score(target, spectral.labels_)
-    print('FM: %.4f' %fm)
-    vm = v_measure_score(target, spectral.labels_)
-    print('V-measure: %.4f' %vm)
-    print()
+        print('Number of samples (n): ', n)
+        print('Number of features (m): ', m)
+        print('Number of classes (c): ', c)
+        print('Number of Neighbors in k-NN graph (k): ', k)
+        print()
 
-    float_list = [ari, mi, fm, vm]
-    for item in float_list:
-        f.write(str(item) + '\t')
+        # Computes the local curvatures
+        logger.start_monitor()
+        curvatures = Curvature_Estimation(dados, k)
+        stages["curvature"] = logger.stop_monitor()
 
+        # Normalize the curvatures
+        logger.start_monitor()
+        K = normalize(curvatures)
+        stages["normalization"] = logger.stop_monitor()
 
-
-    #########################################
-    # Execution of HDBSCAN
-    #########################################
-    inicio = time.time()
-    hdbscan = HDBSCAN(min_cluster_size=10).fit(dados)
-    fim = time.time()
-    print()
-    print('HDBSCAN Clustering')
-    print('---------------------')
-    print('Elapsed time: %.4f' %(fim - inicio))
-    print()
-    ari = adjusted_rand_score(target, hdbscan.labels_)
-    print('Rand index: %.4f' %ari)
-    mi = adjusted_mutual_info_score(target, hdbscan.labels_)
-    print('Mutual information: %.4f' %mi)
-    fm = fowlkes_mallows_score(target, hdbscan.labels_)
-    print('FM: %.4f' %fm)
-    vm = v_measure_score(target, hdbscan.labels_)
-    print('V-measure: %.4f' %vm)
-    print()
-
-    float_list = [ari, mi, fm, vm]
-    for item in float_list:
-        f.write(str(item) + '\t')
+        # Build the KNN graph
+        logger.start_monitor()
+        kNN = build_KNN_Graph(dados, k)
+        # Save a copy of the original k-NN graph
+        G = kNN.copy()
+        stages["knn_graph"] = logger.stop_monitor()
 
 
-    MAX = 100
+        # Compute the regular Euclidean MST
+        logger.start_monitor()
+        T_mst = nx.minimum_spanning_tree(G)
+        stages["euclidean_mst"] = logger.stop_monitor()
 
-    #########################
-    # Execution of kmeans++
-    #########################
-    list_ari = []
-    list_mi = []
-    list_fm = []
-    list_vm = []
-    inicio = time.time()
-    for i in range(MAX):
-        kmeans = KMeans(n_clusters=c, init='random', n_init=1).fit(dados)
-        list_ari.append(adjusted_rand_score(target, kmeans.labels_))
-        list_mi.append(adjusted_mutual_info_score(target, kmeans.labels_))
-        list_fm.append(fowlkes_mallows_score(target, kmeans.labels_))
-        list_vm.append(v_measure_score(target, kmeans.labels_))    
-    fim = time.time()
 
-    print('K-MEANS')
-    print('----------')
-    print('Elapsed time: %.4f' %(fim - inicio))
-    print()
-    ari = sum(list_ari)/MAX
-    print('Adjusted Rand index: %.4f' %ari)
-    mi = sum(list_mi)/MAX
-    print('Mutual information: %.4f' %mi)
-    fm = sum(list_fm)/MAX
-    print('FM: %.4f' %fm)
-    vm = sum(list_vm)/MAX
-    print('V-measure: %.4f' %vm)
-    print()
+        # Create the k-graph
+        # Weight the edges with the sum of the curvatures of the end vertices
+        logger.start_monitor()
+        for u, v, d in G.edges(data=True):
+            d['weight'] *= (K[u] + K[v])
+        stages["reweighting"] = logger.stop_monitor()
 
-    float_list = [ari, mi, fm, vm]
-    for item in float_list:
-        f.write(str(item) + '\t')
 
-    ##############################
-    # k-MST clustering
-    ##############################
-    t = mst_clustering_divisive_WCSS_via_CH(T_min, dados, target)
-    labels = label_samples(t, target)
+        # Compute the MST (minimum curvature tree)
+        logger.start_monitor()
+        T_min = nx.minimum_spanning_tree(G)
+        stages["kmst_mst"] = logger.stop_monitor()
 
-    print('Minimum Information Tree based indices')
-    print('---------------------------------------')
-    ari = adjusted_rand_score(target, labels)
-    print('Rand index: %.4f' %ari)
-    mi = adjusted_mutual_info_score(target, labels)
-    print('Mutual information: %.4f' %mi)
-    fm = fowlkes_mallows_score(target, labels)
-    print('FM: %.4f' %fm)
-    vm = v_measure_score(target, labels)
-    print('V-measure: %.4f' %vm)
-    print()
 
-    float_list = [ari, mi, fm, vm]
-    for item in float_list:
-        f.write(str(item) + '\t')
+        #########################################
+        # Execution of Spectral clustering
+        #########################################
+        logger.start_monitor()
+        spectral = SpectralClustering(n_clusters=c, affinity='nearest_neighbors').fit(dados)
+        #spectral = SpectralClustering(n_clusters=c).fit(dados)
+        algorithms["spectral"] = logger.stop_monitor()
+        print()
+        print('Spectral Clustering')
+        print('---------------------')
+        print('Elapsed time: %.4f s' %algorithms["spectral"][2])
+        print('Peak memory: %.2f MiB' %algorithms["spectral"][5])
+        print()
+        results["spectral_ari"] = ari = adjusted_rand_score(target, spectral.labels_)
+        print('Rand index: %.4f' %ari)
+        results["spectral_ami"] = mi = adjusted_mutual_info_score(target, spectral.labels_)
+        print('Mutual information: %.4f' %mi)
+        results["spectral_fm"] = fm = fowlkes_mallows_score(target, spectral.labels_)
+        print('FM: %.4f' %fm)
+        results["spectral_vm"] = vm = v_measure_score(target, spectral.labels_)
+        print('V-measure: %.4f' %vm)
+        print()
+
+        #########################################
+        # Execution of HDBSCAN
+        #########################################
+        logger.start_monitor()
+        hdbscan = HDBSCAN(min_cluster_size=10).fit(dados)
+        algorithms["hdbscan"] = logger.stop_monitor()
+        print()
+        print('HDBSCAN Clustering')
+        print('---------------------')
+        print('Elapsed time: %.4f s' %algorithms["hdbscan"][2])
+        print('Peak memory: %.2f MiB' %algorithms["hdbscan"][5])
+        print()
+        results["hdbscan_ari"] = ari = adjusted_rand_score(target, hdbscan.labels_)
+        print('Rand index: %.4f' %ari)
+        results["hdbscan_ami"] = mi = adjusted_mutual_info_score(target, hdbscan.labels_)
+        print('Mutual information: %.4f' %mi)
+        results["hdbscan_fm"] = fm = fowlkes_mallows_score(target, hdbscan.labels_)
+        print('FM: %.4f' %fm)
+        results["hdbscan_vm"] = vm = v_measure_score(target, hdbscan.labels_)
+        print('V-measure: %.4f' %vm)
+        print()
+
+        MAX = 100
+
+        #########################
+        # Execution of K-Means with random initialization
+        #########################
+        list_ari = []
+        list_mi = []
+        list_fm = []
+        list_vm = []
+        results["kmeans_fit_elapsed"] = 0.0
+        logger.start_monitor()
+        for i in range(MAX):
+            kmeans = KMeans(n_clusters=c, init='random', n_init=1)
+            inicio = time.perf_counter()
+            kmeans.fit(dados)
+            results["kmeans_fit_elapsed"] += time.perf_counter() - inicio
+            list_ari.append(adjusted_rand_score(target, kmeans.labels_))
+            list_mi.append(adjusted_mutual_info_score(target, kmeans.labels_))
+            list_fm.append(fowlkes_mallows_score(target, kmeans.labels_))
+            list_vm.append(v_measure_score(target, kmeans.labels_))
+        algorithms["kmeans"] = logger.stop_monitor()
+
+        print('K-MEANS')
+        print('----------')
+        print('Elapsed time: %.4f s' %algorithms["kmeans"][2])
+        print('Peak memory: %.2f MiB' %algorithms["kmeans"][5])
+        print()
+        results["kmeans_ari"] = ari = sum(list_ari)/MAX
+        print('Adjusted Rand index: %.4f' %ari)
+        results["kmeans_ami"] = mi = sum(list_mi)/MAX
+        print('Mutual information: %.4f' %mi)
+        results["kmeans_fm"] = fm = sum(list_fm)/MAX
+        print('FM: %.4f' %fm)
+        results["kmeans_vm"] = vm = sum(list_vm)/MAX
+        print('V-measure: %.4f' %vm)
+        print()
+
+        ##############################
+        # Euclidean MST clustering
+        ##############################
+        logger.start_monitor()
+        t = mst_clustering_divisive_WCSS_via_CH(T_mst, dados, target)
+        labels = label_samples(t, target)
+        algorithms["euclidean"] = logger.stop_monitor()
+        results["euclidean_total_elapsed"] = (
+            stages["knn_graph"][2] + stages["euclidean_mst"][2]
+            + algorithms["euclidean"][2]
+        )
+
+        print('MST based indices - Euclidean distance')
+        print('---------------------------------------')
+        print('Elapsed time: %.4f s' %algorithms["euclidean"][2])
+        print('Peak memory: %.2f MiB' %algorithms["euclidean"][5])
+        results["euclidean_ari"] = ari = adjusted_rand_score(target, labels)
+        print('Rand index: %.4f' %ari)
+        results["euclidean_ami"] = mi = adjusted_mutual_info_score(target, labels)
+        print('Mutual information: %.4f' %mi)
+        results["euclidean_fm"] = fm = fowlkes_mallows_score(target, labels)
+        print('FM: %.4f' %fm)
+        results["euclidean_vm"] = vm = v_measure_score(target, labels)
+        print('V-measure: %.4f' %vm)
+        print()
+
+        ##############################
+        # k-MST clustering
+        ##############################
+        logger.start_monitor()
+        t = mst_clustering_divisive_WCSS_via_CH(T_min, dados, target)
+        labels = label_samples(t, target)
+        algorithms["kmst_wcss"] = logger.stop_monitor()
+        results["kmst_total_elapsed"] = (
+            stages["knn_graph"][2] + stages["curvature"][2] + stages["normalization"][2]
+            + stages["reweighting"][2] + stages["kmst_mst"][2]
+            + algorithms["kmst_wcss"][2]
+        )
+
+        print('Minimum Information Tree based indices')
+        print('---------------------------------------')
+        print('Elapsed time: %.4f s' %algorithms["kmst_wcss"][2])
+        print('Peak memory: %.2f MiB' %algorithms["kmst_wcss"][5])
+        results["kmst_wcss_ari"] = ari = adjusted_rand_score(target, labels)
+        print('Rand index: %.4f' %ari)
+        results["kmst_wcss_ami"] = mi = adjusted_mutual_info_score(target, labels)
+        print('Mutual information: %.4f' %mi)
+        results["kmst_wcss_fm"] = fm = fowlkes_mallows_score(target, labels)
+        print('FM: %.4f' %fm)
+        results["kmst_wcss_vm"] = vm = v_measure_score(target, labels)
+        print('V-measure: %.4f' %vm)
+        print()
+
+    except Exception as e:
+        if logger.memory_thread is not None:
+            logger.stop_monitor()
+        print(f"Error processing {dataset_name}: {e}")
+        results["status"] = "ERROR"
+        results["error"] = str(e)
+
+    # Save completed measurements in CSV header order, even after an error.
+    fields = ["start", "end", "elapsed", "memory_start", "memory_end", "memory_peak"]
+    for algorithm, stats in algorithms.items():
+        for field, value in zip(fields, stats):
+            results[algorithm + "_" + field] = value
+    for stage, stats in stages.items():
+        for field, value in zip(fields[2:], stats[2:]):
+            results[stage + "_" + field] = value
+    logger.save([results.get(column) for column in logger.header])
+
+logger.close()

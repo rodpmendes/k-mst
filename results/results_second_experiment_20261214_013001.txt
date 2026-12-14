@@ -1,0 +1,1837 @@
+Experimental environment
+---------------------------------------
+Python: 3.10.0
+Operating system: Windows-10-10.0.26300-SP0
+Processor: Intel64 Family 6 Model 165 Stepping 2, GenuineIntel
+Logical CPUs: 12
+Total RAM (GiB): 15.909957885742188
+NumPy: 1.26.2
+SciPy: 1.11.3
+Scikit-learn: 1.4.2
+NetworkX: 3.1
+umap-learn: 0.5.7
+
+
+Processing iris...
+Number of samples (n):  150
+Number of features (m):  4
+Number of classes (c):  3
+Number of Neighbors in k-NN graph (k):  7
+
+
+Spectral Clustering
+---------------------
+Elapsed time: 0.0419 s
+Peak memory: 206.01 MiB
+
+Rand index: 0.6465
+Mutual information: 0.6797
+FM: 0.7668
+V-measure: 0.6838
+
+
+HDBSCAN Clustering
+---------------------
+Elapsed time: 0.0045 s
+Peak memory: 206.32 MiB
+
+Rand index: 0.5638
+Mutual information: 0.7126
+FM: 0.7635
+V-measure: 0.7175
+
+K-MEANS
+----------
+Elapsed time: 0.9251 s
+Peak memory: 206.38 MiB
+
+Adjusted Rand index: 0.5926
+Mutual information: 0.6416
+FM: 0.7337
+V-measure: 0.6461
+
+MST based indices - Euclidean distance
+---------------------------------------
+Elapsed time: 0.1917 s
+Peak memory: 206.44 MiB
+Rand index: 0.5941
+Mutual information: 0.6428
+FM: 0.7295
+V-measure: 0.6472
+
+Minimum Information Tree based indices
+---------------------------------------
+Elapsed time: 0.1767 s
+Peak memory: 206.48 MiB
+Rand index: 0.6886
+Mutual information: 0.7043
+FM: 0.7913
+V-measure: 0.7080
+
+
+Processing mfeat-karhunen...
+Number of samples (n):  2000
+Number of features (m):  64
+Number of classes (c):  10
+Number of Neighbors in k-NN graph (k):  11
+
+
+Spectral Clustering
+---------------------
+Elapsed time: 0.5846 s
+Peak memory: 1093.26 MiB
+
+Rand index: 0.6728
+Mutual information: 0.7969
+FM: 0.7158
+V-measure: 0.7988
+
+
+HDBSCAN Clustering
+---------------------
+Elapsed time: 0.5205 s
+Peak memory: 1087.09 MiB
+
+Rand index: 0.1006
+Mutual information: 0.4127
+FM: 0.3128
+V-measure: 0.4173
+
+K-MEANS
+----------
+Elapsed time: 2.3361 s
+Peak memory: 1087.27 MiB
+
+Adjusted Rand index: 0.5140
+Mutual information: 0.6264
+FM: 0.5650
+V-measure: 0.6298
+
+MST based indices - Euclidean distance
+---------------------------------------
+Elapsed time: 83.2530 s
+Peak memory: 1087.12 MiB
+Rand index: 0.7390
+Mutual information: 0.7992
+FM: 0.7651
+V-measure: 0.8010
+
+Minimum Information Tree based indices
+---------------------------------------
+Elapsed time: 84.4683 s
+Peak memory: 1087.07 MiB
+Rand index: 0.7087
+Mutual information: 0.7838
+FM: 0.7381
+V-measure: 0.7857
+
+
+Processing mfeat-morphological...
+Number of samples (n):  2000
+Number of features (m):  6
+Number of classes (c):  10
+Number of Neighbors in k-NN graph (k):  11
+
+
+Spectral Clustering
+---------------------
+Elapsed time: 0.3996 s
+Peak memory: 1583.37 MiB
+
+Rand index: 0.4590
+Mutual information: 0.6455
+FM: 0.5244
+V-measure: 0.6488
+
+
+HDBSCAN Clustering
+---------------------
+Elapsed time: 0.0674 s
+Peak memory: 1582.90 MiB
+
+Rand index: 0.3607
+Mutual information: 0.5867
+FM: 0.4863
+V-measure: 0.5897
+
+K-MEANS
+----------
+Elapsed time: 2.5524 s
+Peak memory: 1581.87 MiB
+
+Adjusted Rand index: 0.4827
+Mutual information: 0.6444
+FM: 0.5462
+V-measure: 0.6477
+
+MST based indices - Euclidean distance
+---------------------------------------
+Elapsed time: 60.5343 s
+Peak memory: 1582.66 MiB
+Rand index: 0.5344
+Mutual information: 0.6629
+FM: 0.5881
+V-measure: 0.6660
+
+Minimum Information Tree based indices
+---------------------------------------
+Elapsed time: 62.3389 s
+Peak memory: 1582.55 MiB
+Rand index: 0.5428
+Mutual information: 0.6716
+FM: 0.5956
+V-measure: 0.6746
+
+
+Processing mfeat-zernike...
+Number of samples (n):  2000
+Number of features (m):  47
+Number of classes (c):  10
+Number of Neighbors in k-NN graph (k):  11
+
+
+Spectral Clustering
+---------------------
+Elapsed time: 0.5318 s
+Peak memory: 1614.80 MiB
+
+Rand index: 0.4476
+Mutual information: 0.6297
+FM: 0.5285
+V-measure: 0.6332
+
+
+HDBSCAN Clustering
+---------------------
+Elapsed time: 0.3502 s
+Peak memory: 1608.87 MiB
+
+Rand index: 0.0796
+Mutual information: 0.2521
+FM: 0.3025
+V-measure: 0.2565
+
+K-MEANS
+----------
+Elapsed time: 2.1740 s
+Peak memory: 1609.50 MiB
+
+Adjusted Rand index: 0.3382
+Mutual information: 0.4667
+FM: 0.4099
+V-measure: 0.4715
+
+MST based indices - Euclidean distance
+---------------------------------------
+Elapsed time: 78.5524 s
+Peak memory: 1611.36 MiB
+Rand index: 0.4901
+Mutual information: 0.6726
+FM: 0.5698
+V-measure: 0.6757
+
+Minimum Information Tree based indices
+---------------------------------------
+Elapsed time: 83.6145 s
+Peak memory: 1611.36 MiB
+Rand index: 0.4856
+Mutual information: 0.6419
+FM: 0.5541
+V-measure: 0.6453
+
+
+Processing energy-efficiency...
+Number of samples (n):  768
+Number of features (m):  9
+Number of classes (c):  37
+Number of Neighbors in k-NN graph (k):  10
+
+
+Spectral Clustering
+---------------------
+Elapsed time: 0.2646 s
+Peak memory: 1381.12 MiB
+
+Rand index: 0.1794
+Mutual information: 0.4255
+FM: 0.2153
+V-measure: 0.5466
+
+
+HDBSCAN Clustering
+---------------------
+Elapsed time: 0.0237 s
+Peak memory: 1381.22 MiB
+
+Rand index: 0.1232
+Mutual information: 0.3799
+FM: 0.3136
+V-measure: 0.4042
+
+K-MEANS
+----------
+Elapsed time: 1.7134 s
+Peak memory: 1381.20 MiB
+
+Adjusted Rand index: 0.1362
+Mutual information: 0.3661
+FM: 0.1724
+V-measure: 0.4989
+
+MST based indices - Euclidean distance
+---------------------------------------
+Elapsed time: 73.2193 s
+Peak memory: 1380.98 MiB
+Rand index: 0.2385
+Mutual information: 0.5020
+FM: 0.2723
+V-measure: 0.6034
+
+Minimum Information Tree based indices
+---------------------------------------
+Elapsed time: 76.6057 s
+Peak memory: 1381.00 MiB
+Rand index: 0.2561
+Mutual information: 0.5101
+FM: 0.2893
+V-measure: 0.6102
+
+
+Processing spectrometer...
+Number of samples (n):  531
+Number of features (m):  101
+Number of classes (c):  48
+Number of Neighbors in k-NN graph (k):  9
+
+
+Spectral Clustering
+---------------------
+Elapsed time: 0.3110 s
+Peak memory: 812.12 MiB
+
+Rand index: 0.1593
+Mutual information: 0.3829
+FM: 0.2013
+V-measure: 0.5805
+
+
+HDBSCAN Clustering
+---------------------
+Elapsed time: 0.0676 s
+Peak memory: 812.16 MiB
+
+Rand index: 0.0062
+Mutual information: 0.0955
+FM: 0.1800
+V-measure: 0.1339
+
+K-MEANS
+----------
+Elapsed time: 1.9743 s
+Peak memory: 812.35 MiB
+
+Adjusted Rand index: 0.1837
+Mutual information: 0.3876
+FM: 0.2224
+V-measure: 0.5755
+
+MST based indices - Euclidean distance
+---------------------------------------
+Elapsed time: 71.1140 s
+Peak memory: 815.32 MiB
+Rand index: 0.2290
+Mutual information: 0.4192
+FM: 0.2645
+V-measure: 0.5846
+
+Minimum Information Tree based indices
+---------------------------------------
+Elapsed time: 64.3932 s
+Peak memory: 815.57 MiB
+Rand index: 0.2366
+Mutual information: 0.4258
+FM: 0.2724
+V-measure: 0.5835
+
+
+Processing arrhythmia...
+Number of samples (n):  452
+Number of features (m):  279
+Number of classes (c):  13
+Number of Neighbors in k-NN graph (k):  9
+
+
+Spectral Clustering
+---------------------
+Elapsed time: 0.1431 s
+Peak memory: 466.23 MiB
+
+Rand index: 0.0336
+Mutual information: 0.1098
+FM: 0.2043
+V-measure: 0.1795
+
+
+HDBSCAN Clustering
+---------------------
+Elapsed time: 0.1175 s
+Peak memory: 465.59 MiB
+
+Rand index: 0.0000
+Mutual information: 0.0000
+FM: 0.5685
+V-measure: 0.0000
+
+K-MEANS
+----------
+Elapsed time: 1.5356 s
+Peak memory: 456.98 MiB
+
+Adjusted Rand index: 0.0868
+Mutual information: 0.1646
+FM: 0.3112
+V-measure: 0.2211
+
+MST based indices - Euclidean distance
+---------------------------------------
+Elapsed time: 10.5543 s
+Peak memory: 477.02 MiB
+Rand index: 0.1229
+Mutual information: 0.1511
+FM: 0.5130
+V-measure: 0.2081
+
+Minimum Information Tree based indices
+---------------------------------------
+Elapsed time: 11.9157 s
+Peak memory: 477.71 MiB
+Rand index: 0.1511
+Mutual information: 0.1675
+FM: 0.5059
+V-measure: 0.2229
+
+
+Processing seeds...
+Number of samples (n):  210
+Number of features (m):  7
+Number of classes (c):  3
+Number of Neighbors in k-NN graph (k):  8
+
+
+Spectral Clustering
+---------------------
+Elapsed time: 0.0491 s
+Peak memory: 477.03 MiB
+
+Rand index: 0.7469
+Mutual information: 0.7029
+FM: 0.8306
+V-measure: 0.7055
+
+
+HDBSCAN Clustering
+---------------------
+Elapsed time: 0.0056 s
+Peak memory: 476.93 MiB
+
+Rand index: 0.2361
+Mutual information: 0.3539
+FM: 0.4986
+V-measure: 0.3597
+
+K-MEANS
+----------
+Elapsed time: 1.0689 s
+Peak memory: 477.05 MiB
+
+Adjusted Rand index: 0.7717
+Mutual information: 0.7278
+FM: 0.8479
+V-measure: 0.7302
+
+MST based indices - Euclidean distance
+---------------------------------------
+Elapsed time: 0.3047 s
+Peak memory: 477.00 MiB
+Rand index: 0.7244
+Mutual information: 0.6625
+FM: 0.8156
+V-measure: 0.6655
+
+Minimum Information Tree based indices
+---------------------------------------
+Elapsed time: 0.3030 s
+Peak memory: 477.00 MiB
+Rand index: 0.7705
+Mutual information: 0.7410
+FM: 0.8466
+V-measure: 0.7433
+
+
+Processing Lung...
+Number of samples (n):  203
+Number of features (m):  50
+Number of classes (c):  5
+Number of Neighbors in k-NN graph (k):  8
+
+
+Spectral Clustering
+---------------------
+Elapsed time: 0.0441 s
+Peak memory: 373.89 MiB
+
+Rand index: 0.2481
+Mutual information: 0.4682
+FM: 0.5394
+V-measure: 0.4874
+
+
+HDBSCAN Clustering
+---------------------
+Elapsed time: 0.0086 s
+Peak memory: 373.88 MiB
+
+Rand index: 0.5686
+Mutual information: 0.6318
+FM: 0.8234
+V-measure: 0.6417
+
+K-MEANS
+----------
+Elapsed time: 1.0244 s
+Peak memory: 374.04 MiB
+
+Adjusted Rand index: 0.3100
+Mutual information: 0.5011
+FM: 0.5762
+V-measure: 0.5190
+
+MST based indices - Euclidean distance
+---------------------------------------
+Elapsed time: 0.9951 s
+Peak memory: 373.98 MiB
+Rand index: 0.2495
+Mutual information: 0.4668
+FM: 0.5434
+V-measure: 0.4862
+
+Minimum Information Tree based indices
+---------------------------------------
+Elapsed time: 0.9267 s
+Peak memory: 373.98 MiB
+Rand index: 0.2495
+Mutual information: 0.4707
+FM: 0.5396
+V-measure: 0.4899
+
+
+Processing soybean...
+Number of samples (n):  683
+Number of features (m):  35
+Number of classes (c):  19
+Number of Neighbors in k-NN graph (k):  9
+
+
+Spectral Clustering
+---------------------
+Elapsed time: 0.2540 s
+Peak memory: 359.73 MiB
+
+Rand index: 0.3949
+Mutual information: 0.6975
+FM: 0.4603
+V-measure: 0.7268
+
+
+HDBSCAN Clustering
+---------------------
+Elapsed time: 0.0441 s
+Peak memory: 359.46 MiB
+
+Rand index: 0.0435
+Mutual information: 0.3024
+FM: 0.3008
+V-measure: 0.3446
+
+K-MEANS
+----------
+Elapsed time: 1.3285 s
+Peak memory: 359.51 MiB
+
+Adjusted Rand index: 0.4312
+Mutual information: 0.6711
+FM: 0.4785
+V-measure: 0.7020
+
+MST based indices - Euclidean distance
+---------------------------------------
+Elapsed time: 19.2565 s
+Peak memory: 359.57 MiB
+Rand index: 0.4255
+Mutual information: 0.7046
+FM: 0.4755
+V-measure: 0.7327
+
+Minimum Information Tree based indices
+---------------------------------------
+Elapsed time: 19.1110 s
+Peak memory: 359.57 MiB
+Rand index: 0.4595
+Mutual information: 0.7183
+FM: 0.5056
+V-measure: 0.7451
+
+
+Processing user-knowledge...
+Number of samples (n):  403
+Number of features (m):  5
+Number of classes (c):  5
+Number of Neighbors in k-NN graph (k):  9
+
+
+Spectral Clustering
+---------------------
+Elapsed time: 0.0712 s
+Peak memory: 356.93 MiB
+
+Rand index: 0.1369
+Mutual information: 0.2311
+FM: 0.3363
+V-measure: 0.2415
+
+
+HDBSCAN Clustering
+---------------------
+Elapsed time: 0.0064 s
+Peak memory: 356.47 MiB
+
+Rand index: 0.0000
+Mutual information: 0.0000
+FM: 0.5139
+V-measure: 0.0000
+
+K-MEANS
+----------
+Elapsed time: 1.0833 s
+Peak memory: 356.48 MiB
+
+Adjusted Rand index: 0.1194
+Mutual information: 0.1999
+FM: 0.3270
+V-measure: 0.2109
+
+MST based indices - Euclidean distance
+---------------------------------------
+Elapsed time: 1.5732 s
+Peak memory: 356.64 MiB
+Rand index: 0.1820
+Mutual information: 0.2912
+FM: 0.3898
+V-measure: 0.3013
+
+Minimum Information Tree based indices
+---------------------------------------
+Elapsed time: 1.4847 s
+Peak memory: 356.69 MiB
+Rand index: 0.2649
+Mutual information: 0.3526
+FM: 0.4469
+V-measure: 0.3616
+
+
+Processing steel-plates-fault...
+Number of samples (n):  1941
+Number of features (m):  27
+Number of classes (c):  7
+Number of Neighbors in k-NN graph (k):  11
+
+
+Spectral Clustering
+---------------------
+Elapsed time: 0.3223 s
+Peak memory: 1045.23 MiB
+
+Rand index: 0.1360
+Mutual information: 0.2987
+FM: 0.3817
+V-measure: 0.3034
+
+
+HDBSCAN Clustering
+---------------------
+Elapsed time: 0.1858 s
+Peak memory: 1042.25 MiB
+
+Rand index: 0.1155
+Mutual information: 0.2713
+FM: 0.3255
+V-measure: 0.2779
+
+K-MEANS
+----------
+Elapsed time: 1.8816 s
+Peak memory: 1042.41 MiB
+
+Adjusted Rand index: 0.1998
+Mutual information: 0.3079
+FM: 0.3579
+V-measure: 0.3116
+
+MST based indices - Euclidean distance
+---------------------------------------
+Elapsed time: 45.9725 s
+Peak memory: 1042.50 MiB
+Rand index: 0.1686
+Mutual information: 0.3356
+FM: 0.3688
+V-measure: 0.3393
+
+Minimum Information Tree based indices
+---------------------------------------
+Elapsed time: 46.2308 s
+Peak memory: 1042.52 MiB
+Rand index: 0.1685
+Mutual information: 0.3350
+FM: 0.3687
+V-measure: 0.3387
+
+
+Processing zoo...
+Number of samples (n):  101
+Number of features (m):  16
+Number of classes (c):  7
+Number of Neighbors in k-NN graph (k):  7
+
+
+Spectral Clustering
+---------------------
+Elapsed time: 0.0449 s
+Peak memory: 1039.56 MiB
+
+Rand index: 0.5134
+Mutual information: 0.7134
+FM: 0.6179
+V-measure: 0.7467
+
+
+HDBSCAN Clustering
+---------------------
+Elapsed time: 0.0030 s
+Peak memory: 1039.53 MiB
+
+Rand index: 0.7424
+Mutual information: 0.7694
+FM: 0.8118
+V-measure: 0.7855
+
+K-MEANS
+----------
+Elapsed time: 0.9001 s
+Peak memory: 1039.66 MiB
+
+Adjusted Rand index: 0.6610
+Mutual information: 0.7332
+FM: 0.7356
+V-measure: 0.7639
+
+MST based indices - Euclidean distance
+---------------------------------------
+Elapsed time: 0.4589 s
+Peak memory: 1039.53 MiB
+Rand index: 0.6865
+Mutual information: 0.7857
+FM: 0.7568
+V-measure: 0.8108
+
+Minimum Information Tree based indices
+---------------------------------------
+Elapsed time: 0.4794 s
+Peak memory: 1039.53 MiB
+Rand index: 0.8012
+Mutual information: 0.7939
+FM: 0.8463
+V-measure: 0.8181
+
+
+Processing GLI...
+Number of samples (n):  85
+Number of features (m):  80
+Number of classes (c):  2
+Number of Neighbors in k-NN graph (k):  6
+
+
+Spectral Clustering
+---------------------
+Elapsed time: 0.0368 s
+Peak memory: 1077.33 MiB
+
+Rand index: 0.1793
+Mutual information: 0.2557
+FM: 0.6190
+V-measure: 0.2626
+
+
+HDBSCAN Clustering
+---------------------
+Elapsed time: 0.0040 s
+Peak memory: 1077.31 MiB
+
+Rand index: 0.0265
+Mutual information: 0.0035
+FM: 0.4831
+V-measure: 0.0188
+
+K-MEANS
+----------
+Elapsed time: 0.9475 s
+Peak memory: 1077.36 MiB
+
+Adjusted Rand index: 0.1473
+Mutual information: 0.2150
+FM: 0.6090
+V-measure: 0.2223
+
+MST based indices - Euclidean distance
+---------------------------------------
+Elapsed time: 0.0823 s
+Peak memory: 1077.51 MiB
+Rand index: 0.1793
+Mutual information: 0.2557
+FM: 0.6190
+V-measure: 0.2626
+
+Minimum Information Tree based indices
+---------------------------------------
+Elapsed time: 0.0565 s
+Peak memory: 1077.51 MiB
+Rand index: 0.1793
+Mutual information: 0.2557
+FM: 0.6190
+V-measure: 0.2626
+
+
+Processing SRBCT...
+Number of samples (n):  83
+Number of features (m):  80
+Number of classes (c):  4
+Number of Neighbors in k-NN graph (k):  6
+
+
+Spectral Clustering
+---------------------
+Elapsed time: 0.0433 s
+Peak memory: 354.60 MiB
+
+Rand index: 0.3077
+Mutual information: 0.4343
+FM: 0.4909
+V-measure: 0.4593
+
+
+HDBSCAN Clustering
+---------------------
+Elapsed time: 0.0039 s
+Peak memory: 354.60 MiB
+
+Rand index: 0.1611
+Mutual information: 0.2536
+FM: 0.4455
+V-measure: 0.2790
+
+K-MEANS
+----------
+Elapsed time: 0.9429 s
+Peak memory: 354.66 MiB
+
+Adjusted Rand index: 0.3614
+Mutual information: 0.4736
+FM: 0.5307
+V-measure: 0.4969
+
+MST based indices - Euclidean distance
+---------------------------------------
+Elapsed time: 0.1928 s
+Peak memory: 353.68 MiB
+Rand index: 0.4799
+Mutual information: 0.6158
+FM: 0.6191
+V-measure: 0.6329
+
+Minimum Information Tree based indices
+---------------------------------------
+Elapsed time: 0.1922 s
+Peak memory: 353.69 MiB
+Rand index: 0.7203
+Mutual information: 0.7775
+FM: 0.7932
+V-measure: 0.7872
+
+
+Processing AP_Breast_Kidney...
+Number of samples (n):  604
+Number of features (m):  100
+Number of classes (c):  2
+Number of Neighbors in k-NN graph (k):  9
+
+
+Spectral Clustering
+---------------------
+Elapsed time: 0.1267 s
+Peak memory: 472.22 MiB
+
+Rand index: 0.8470
+Mutual information: 0.7622
+FM: 0.9254
+V-measure: 0.7625
+
+
+HDBSCAN Clustering
+---------------------
+Elapsed time: 0.0637 s
+Peak memory: 472.14 MiB
+
+Rand index: 0.8041
+Mutual information: 0.7073
+FM: 0.9023
+V-measure: 0.7080
+
+K-MEANS
+----------
+Elapsed time: 1.1464 s
+Peak memory: 472.22 MiB
+
+Adjusted Rand index: 0.8470
+Mutual information: 0.7622
+FM: 0.9254
+V-measure: 0.7625
+
+MST based indices - Euclidean distance
+---------------------------------------
+Elapsed time: 0.9509 s
+Peak memory: 472.25 MiB
+Rand index: 0.8470
+Mutual information: 0.7622
+FM: 0.9254
+V-measure: 0.7625
+
+Minimum Information Tree based indices
+---------------------------------------
+Elapsed time: 1.0284 s
+Peak memory: 472.25 MiB
+Rand index: 0.8470
+Mutual information: 0.7622
+FM: 0.9254
+V-measure: 0.7625
+
+
+Processing AP_Uterus_Kidney...
+Number of samples (n):  384
+Number of features (m):  100
+Number of classes (c):  2
+Number of Neighbors in k-NN graph (k):  9
+
+
+Spectral Clustering
+---------------------
+Elapsed time: 0.0654 s
+Peak memory: 431.74 MiB
+
+Rand index: -0.0397
+Mutual information: 0.0428
+FM: 0.7025
+V-measure: 0.0460
+
+
+HDBSCAN Clustering
+---------------------
+Elapsed time: 0.0355 s
+Peak memory: 431.76 MiB
+
+Rand index: 0.7201
+Mutual information: 0.6326
+FM: 0.8697
+V-measure: 0.6340
+
+K-MEANS
+----------
+Elapsed time: 1.2870 s
+Peak memory: 431.78 MiB
+
+Adjusted Rand index: 0.3781
+Mutual information: 0.3380
+FM: 0.7241
+V-measure: 0.3393
+
+MST based indices - Euclidean distance
+---------------------------------------
+Elapsed time: 0.5698 s
+Peak memory: 431.85 MiB
+Rand index: 0.4086
+Mutual information: 0.3686
+FM: 0.7232
+V-measure: 0.3699
+
+Minimum Information Tree based indices
+---------------------------------------
+Elapsed time: 0.5428 s
+Peak memory: 431.85 MiB
+Rand index: 0.4086
+Mutual information: 0.3686
+FM: 0.7232
+V-measure: 0.3699
+
+
+Processing AP_Omentum_Kidney...
+Number of samples (n):  337
+Number of features (m):  100
+Number of classes (c):  2
+Number of Neighbors in k-NN graph (k):  8
+
+
+Spectral Clustering
+---------------------
+Elapsed time: 0.0816 s
+Peak memory: 409.34 MiB
+
+Rand index: -0.0594
+Mutual information: 0.0343
+FM: 0.7472
+V-measure: 0.0383
+
+
+HDBSCAN Clustering
+---------------------
+Elapsed time: 0.0408 s
+Peak memory: 409.30 MiB
+
+Rand index: -0.0594
+Mutual information: 0.0343
+FM: 0.7472
+V-measure: 0.0383
+
+K-MEANS
+----------
+Elapsed time: 1.2053 s
+Peak memory: 409.45 MiB
+
+Adjusted Rand index: 0.1563
+Mutual information: 0.2336
+FM: 0.6612
+V-measure: 0.2357
+
+MST based indices - Euclidean distance
+---------------------------------------
+Elapsed time: 0.4192 s
+Peak memory: 410.96 MiB
+Rand index: 0.1683
+Mutual information: 0.2514
+FM: 0.6419
+V-measure: 0.2532
+
+Minimum Information Tree based indices
+---------------------------------------
+Elapsed time: 0.3964 s
+Peak memory: 411.03 MiB
+Rand index: 0.1683
+Mutual information: 0.2514
+FM: 0.6419
+V-measure: 0.2532
+
+
+Processing AP_Colon_Kidney...
+Number of samples (n):  546
+Number of features (m):  100
+Number of classes (c):  2
+Number of Neighbors in k-NN graph (k):  9
+
+
+Spectral Clustering
+---------------------
+Elapsed time: 0.0981 s
+Peak memory: 466.29 MiB
+
+Rand index: 0.0107
+Mutual information: 0.0578
+FM: 0.6882
+V-measure: 0.0599
+
+
+HDBSCAN Clustering
+---------------------
+Elapsed time: 0.0485 s
+Peak memory: 466.29 MiB
+
+Rand index: 0.8115
+Mutual information: 0.7252
+FM: 0.9036
+V-measure: 0.7259
+
+K-MEANS
+----------
+Elapsed time: 1.3329 s
+Peak memory: 466.07 MiB
+
+Adjusted Rand index: 0.8654
+Mutual information: 0.7869
+FM: 0.9329
+V-measure: 0.7872
+
+MST based indices - Euclidean distance
+---------------------------------------
+Elapsed time: 0.7937 s
+Peak memory: 466.11 MiB
+Rand index: 0.8654
+Mutual information: 0.7869
+FM: 0.9329
+V-measure: 0.7872
+
+Minimum Information Tree based indices
+---------------------------------------
+Elapsed time: 0.6363 s
+Peak memory: 466.12 MiB
+Rand index: 0.8654
+Mutual information: 0.7869
+FM: 0.9329
+V-measure: 0.7872
+
+
+Processing AP_Colon_Prostate...
+Number of samples (n):  355
+Number of features (m):  100
+Number of classes (c):  2
+Number of Neighbors in k-NN graph (k):  8
+
+
+Spectral Clustering
+---------------------
+Elapsed time: 0.0697 s
+Peak memory: 433.97 MiB
+
+Rand index: 0.9352
+Mutual information: 0.8561
+FM: 0.9798
+V-measure: 0.8566
+
+
+HDBSCAN Clustering
+---------------------
+Elapsed time: 0.0309 s
+Peak memory: 433.97 MiB
+
+Rand index: 0.9352
+Mutual information: 0.8561
+FM: 0.9798
+V-measure: 0.8566
+
+K-MEANS
+----------
+Elapsed time: 1.2167 s
+Peak memory: 434.02 MiB
+
+Adjusted Rand index: 0.4849
+Mutual information: 0.5182
+FM: 0.7938
+V-measure: 0.5194
+
+MST based indices - Euclidean distance
+---------------------------------------
+Elapsed time: 0.3980 s
+Peak memory: 434.12 MiB
+Rand index: 0.9352
+Mutual information: 0.8561
+FM: 0.9798
+V-measure: 0.8566
+
+Minimum Information Tree based indices
+---------------------------------------
+Elapsed time: 0.3973 s
+Peak memory: 434.12 MiB
+Rand index: 0.9352
+Mutual information: 0.8561
+FM: 0.9798
+V-measure: 0.8566
+
+
+Processing AP_Prostate_Kidney...
+Number of samples (n):  329
+Number of features (m):  100
+Number of classes (c):  2
+Number of Neighbors in k-NN graph (k):  8
+
+
+Spectral Clustering
+---------------------
+Elapsed time: 0.0633 s
+Peak memory: 404.64 MiB
+
+Rand index: 0.7396
+Mutual information: 0.6122
+FM: 0.9074
+V-measure: 0.6133
+
+
+HDBSCAN Clustering
+---------------------
+Elapsed time: 0.0242 s
+Peak memory: 404.64 MiB
+
+Rand index: 0.7907
+Mutual information: 0.7636
+FM: 0.9240
+V-measure: 0.7648
+
+K-MEANS
+----------
+Elapsed time: 1.0843 s
+Peak memory: 404.91 MiB
+
+Adjusted Rand index: 0.5661
+Mutual information: 0.5391
+FM: 0.8580
+V-measure: 0.5406
+
+MST based indices - Euclidean distance
+---------------------------------------
+Elapsed time: 0.3130 s
+Peak memory: 406.98 MiB
+Rand index: 0.9588
+Mutual information: 0.9136
+FM: 0.9866
+V-measure: 0.9139
+
+Minimum Information Tree based indices
+---------------------------------------
+Elapsed time: 0.2705 s
+Peak memory: 407.07 MiB
+Rand index: 0.9588
+Mutual information: 0.9136
+FM: 0.9866
+V-measure: 0.9139
+
+
+Processing satimage...
+Number of samples (n):  3215
+Number of features (m):  36
+Number of classes (c):  6
+Number of Neighbors in k-NN graph (k):  12
+
+
+Spectral Clustering
+---------------------
+Elapsed time: 0.8045 s
+Peak memory: 2442.38 MiB
+
+Rand index: 0.4787
+Mutual information: 0.6179
+FM: 0.5784
+V-measure: 0.6187
+
+
+HDBSCAN Clustering
+---------------------
+Elapsed time: 0.5947 s
+Peak memory: 2433.46 MiB
+
+Rand index: 0.0890
+Mutual information: 0.2537
+FM: 0.4645
+V-measure: 0.2548
+
+K-MEANS
+----------
+Elapsed time: 1.9701 s
+Peak memory: 2421.61 MiB
+
+Adjusted Rand index: 0.5105
+Mutual information: 0.6018
+FM: 0.6029
+V-measure: 0.6027
+
+MST based indices - Euclidean distance
+---------------------------------------
+Elapsed time: 111.5398 s
+Peak memory: 2422.09 MiB
+Rand index: 0.5262
+Mutual information: 0.6036
+FM: 0.6184
+V-measure: 0.6045
+
+Minimum Information Tree based indices
+---------------------------------------
+Elapsed time: 102.0040 s
+Peak memory: 2415.03 MiB
+Rand index: 0.5464
+Mutual information: 0.6149
+FM: 0.6315
+V-measure: 0.6158
+
+
+Processing letter...
+Number of samples (n):  5000
+Number of features (m):  16
+Number of classes (c):  26
+Number of Neighbors in k-NN graph (k):  12
+
+
+Spectral Clustering
+---------------------
+Elapsed time: 3.2855 s
+Peak memory: 6218.35 MiB
+
+Rand index: 0.0543
+Mutual information: 0.3967
+FM: 0.1785
+V-measure: 0.4125
+
+
+HDBSCAN Clustering
+---------------------
+Elapsed time: 0.7519 s
+Peak memory: 6200.21 MiB
+
+Rand index: 0.0115
+Mutual information: 0.3166
+FM: 0.1573
+V-measure: 0.3537
+
+K-MEANS
+----------
+Elapsed time: 4.8479 s
+Peak memory: 6190.56 MiB
+
+Adjusted Rand index: 0.1434
+Mutual information: 0.3589
+FM: 0.1791
+V-measure: 0.3719
+
+MST based indices - Euclidean distance
+---------------------------------------
+Elapsed time: 1382.0253 s
+Peak memory: 6195.35 MiB
+Rand index: 0.1746
+Mutual information: 0.4514
+FM: 0.2284
+V-measure: 0.4631
+
+Minimum Information Tree based indices
+---------------------------------------
+Elapsed time: 1321.7207 s
+Peak memory: 69.05 MiB
+Rand index: 0.2250
+Mutual information: 0.4652
+FM: 0.2628
+V-measure: 0.4764
+
+
+Processing page-blocks...
+Number of samples (n):  5473
+Number of features (m):  10
+Number of classes (c):  5
+Number of Neighbors in k-NN graph (k):  12
+
+
+Spectral Clustering
+---------------------
+Elapsed time: 2.9842 s
+Peak memory: 5156.71 MiB
+
+Rand index: 0.1417
+Mutual information: 0.2298
+FM: 0.6507
+V-measure: 0.2315
+
+
+HDBSCAN Clustering
+---------------------
+Elapsed time: 0.5403 s
+Peak memory: 5140.50 MiB
+
+Rand index: 0.1468
+Mutual information: 0.1809
+FM: 0.6652
+V-measure: 0.1870
+
+K-MEANS
+----------
+Elapsed time: 2.1328 s
+Peak memory: 5141.20 MiB
+
+Adjusted Rand index: 0.0850
+Mutual information: 0.1352
+FM: 0.5999
+V-measure: 0.1369
+
+MST based indices - Euclidean distance
+---------------------------------------
+Elapsed time: 224.7504 s
+Peak memory: 5144.58 MiB
+Rand index: -0.0511
+Mutual information: 0.0555
+FM: 0.7691
+V-measure: 0.0578
+
+Minimum Information Tree based indices
+---------------------------------------
+Elapsed time: 224.1279 s
+Peak memory: 3589.32 MiB
+Rand index: 0.2714
+Mutual information: 0.2689
+FM: 0.7871
+V-measure: 0.2704
+
+
+Processing coil-20...
+Number of samples (n):  1440
+Number of features (m):  100
+Number of classes (c):  20
+Number of Neighbors in k-NN graph (k):  10
+
+
+Spectral Clustering
+---------------------
+Elapsed time: 0.8622 s
+Peak memory: 2382.26 MiB
+
+Rand index: 0.5272
+Mutual information: 0.7811
+FM: 0.5676
+V-measure: 0.7915
+
+
+HDBSCAN Clustering
+---------------------
+Elapsed time: 0.2601 s
+Peak memory: 2383.21 MiB
+
+Rand index: 0.4745
+Mutual information: 0.8335
+FM: 0.5648
+V-measure: 0.8414
+
+K-MEANS
+----------
+Elapsed time: 2.8190 s
+Peak memory: 2384.37 MiB
+
+Adjusted Rand index: 0.6232
+Mutual information: 0.8276
+FM: 0.6535
+V-measure: 0.8358
+
+MST based indices - Euclidean distance
+---------------------------------------
+Elapsed time: 111.0081 s
+Peak memory: 2386.23 MiB
+Rand index: 0.7584
+Mutual information: 0.8684
+FM: 0.7709
+V-measure: 0.8744
+
+Minimum Information Tree based indices
+---------------------------------------
+Elapsed time: 108.6065 s
+Peak memory: 694.62 MiB
+Rand index: 0.7443
+Mutual information: 0.8680
+FM: 0.7579
+V-measure: 0.8741
+
+
+Processing cnae-9...
+Number of samples (n):  1080
+Number of features (m):  100
+Number of classes (c):  9
+Number of Neighbors in k-NN graph (k):  10
+
+
+Spectral Clustering
+---------------------
+Elapsed time: 0.3490 s
+Peak memory: 860.90 MiB
+
+Rand index: 0.5083
+Mutual information: 0.6164
+FM: 0.5680
+V-measure: 0.6217
+
+
+HDBSCAN Clustering
+---------------------
+Elapsed time: 0.1459 s
+Peak memory: 860.73 MiB
+
+Rand index: 0.0443
+Mutual information: 0.2179
+FM: 0.3568
+V-measure: 0.2202
+
+K-MEANS
+----------
+Elapsed time: 1.7092 s
+Peak memory: 859.89 MiB
+
+Adjusted Rand index: 0.4781
+Mutual information: 0.6165
+FM: 0.5496
+V-measure: 0.6220
+
+MST based indices - Euclidean distance
+---------------------------------------
+Elapsed time: 27.7361 s
+Peak memory: 860.06 MiB
+Rand index: 0.5296
+Mutual information: 0.6562
+FM: 0.5887
+V-measure: 0.6610
+
+Minimum Information Tree based indices
+---------------------------------------
+Elapsed time: 25.5561 s
+Peak memory: 860.07 MiB
+Rand index: 0.5296
+Mutual information: 0.6562
+FM: 0.5887
+V-measure: 0.6610
+
+
+Processing 11_Tumors...
+Number of samples (n):  174
+Number of features (m):  12533
+Number of classes (c):  11
+Number of Neighbors in k-NN graph (k):  7
+
+
+Spectral Clustering
+---------------------
+Elapsed time: 0.1341 s
+Peak memory: 1002.48 MiB
+
+Rand index: 0.3279
+Mutual information: 0.5189
+FM: 0.4007
+V-measure: 0.5880
+
+
+HDBSCAN Clustering
+---------------------
+Elapsed time: 1.0907 s
+Peak memory: 1003.88 MiB
+
+Rand index: 0.0000
+Mutual information: 0.0000
+FM: 0.3282
+V-measure: 0.0000
+
+K-MEANS
+----------
+Elapsed time: 11.9079 s
+Peak memory: 1019.27 MiB
+
+Adjusted Rand index: 0.2962
+Mutual information: 0.4273
+FM: 0.3983
+V-measure: 0.5033
+
+MST based indices - Euclidean distance
+---------------------------------------
+Elapsed time: 77.4053 s
+Peak memory: 1036.80 MiB
+Rand index: 0.3532
+Mutual information: 0.4981
+FM: 0.4445
+V-measure: 0.5637
+
+Minimum Information Tree based indices
+---------------------------------------
+Elapsed time: 72.6889 s
+Peak memory: 556.39 MiB
+Rand index: 0.3077
+Mutual information: 0.4652
+FM: 0.4294
+V-measure: 0.5342
+
+
+Processing UMIST_Faces_Cropped...
+Number of samples (n):  575
+Number of features (m):  50
+Number of classes (c):  20
+Number of Neighbors in k-NN graph (k):  9
+
+
+Spectral Clustering
+---------------------
+Elapsed time: 0.2976 s
+Peak memory: 628.45 MiB
+
+Rand index: 0.4650
+Mutual information: 0.7196
+FM: 0.4972
+V-measure: 0.7541
+
+
+HDBSCAN Clustering
+---------------------
+Elapsed time: 0.0333 s
+Peak memory: 628.51 MiB
+
+Rand index: 0.3819
+Mutual information: 0.6787
+FM: 0.4689
+V-measure: 0.7101
+
+K-MEANS
+----------
+Elapsed time: 1.4698 s
+Peak memory: 611.86 MiB
+
+Adjusted Rand index: 0.4415
+Mutual information: 0.6890
+FM: 0.4757
+V-measure: 0.7271
+
+MST based indices - Euclidean distance
+---------------------------------------
+Elapsed time: 21.9374 s
+Peak memory: 611.46 MiB
+Rand index: 0.4617
+Mutual information: 0.7158
+FM: 0.4937
+V-measure: 0.7509
+
+Minimum Information Tree based indices
+---------------------------------------
+Elapsed time: 22.1304 s
+Peak memory: 611.48 MiB
+Rand index: 0.4247
+Mutual information: 0.6973
+FM: 0.4584
+V-measure: 0.7347
+
+
+Processing tr41.wc...
+Number of samples (n):  878
+Number of features (m):  100
+Number of classes (c):  10
+Number of Neighbors in k-NN graph (k):  10
+
+
+Spectral Clustering
+---------------------
+Elapsed time: 0.2965 s
+Peak memory: 689.94 MiB
+
+Rand index: 0.2965
+Mutual information: 0.4996
+FM: 0.4149
+V-measure: 0.5121
+
+
+HDBSCAN Clustering
+---------------------
+Elapsed time: 0.1329 s
+Peak memory: 689.83 MiB
+
+Rand index: 0.2134
+Mutual information: 0.3572
+FM: 0.3757
+V-measure: 0.3708
+
+K-MEANS
+----------
+Elapsed time: 1.8427 s
+Peak memory: 690.16 MiB
+
+Adjusted Rand index: 0.3244
+Mutual information: 0.4938
+FM: 0.4337
+V-measure: 0.5061
+
+MST based indices - Euclidean distance
+---------------------------------------
+Elapsed time: 18.5959 s
+Peak memory: 690.30 MiB
+Rand index: 0.4077
+Mutual information: 0.5543
+FM: 0.5010
+V-measure: 0.5650
+
+Minimum Information Tree based indices
+---------------------------------------
+Elapsed time: 20.5591 s
+Peak memory: 690.31 MiB
+Rand index: 0.4040
+Mutual information: 0.5508
+FM: 0.4980
+V-measure: 0.5616
+
+
+Processing artificial-characters...
+Number of samples (n):  5109
+Number of features (m):  7
+Number of classes (c):  10
+Number of Neighbors in k-NN graph (k):  12
+
+
+Spectral Clustering
+---------------------
+Elapsed time: 1.4995 s
+Peak memory: 5274.74 MiB
+
+Rand index: 0.0852
+Mutual information: 0.2405
+FM: 0.2005
+V-measure: 0.2432
+
+
+HDBSCAN Clustering
+---------------------
+Elapsed time: 0.3793 s
+Peak memory: 5272.82 MiB
+
+Rand index: 0.0545
+Mutual information: 0.2653
+FM: 0.1900
+V-measure: 0.2757
+
+K-MEANS
+----------
+Elapsed time: 2.8975 s
+Peak memory: 5192.64 MiB
+
+Adjusted Rand index: 0.0642
+Mutual information: 0.1588
+FM: 0.1663
+V-measure: 0.1618
+
+MST based indices - Euclidean distance
+---------------------------------------
+Elapsed time: 456.8918 s
+Peak memory: 5214.33 MiB
+Rand index: 0.1019
+Mutual information: 0.2690
+FM: 0.2022
+V-measure: 0.2716
+
+Minimum Information Tree based indices
+---------------------------------------
+Elapsed time: 490.4457 s
+Peak memory: 2160.57 MiB
+Rand index: 0.1019
+Mutual information: 0.2690
+FM: 0.2022
+V-measure: 0.2716
+
+
+Processing semeion...
+Number of samples (n):  1593
+Number of features (m):  256
+Number of classes (c):  10
+Number of Neighbors in k-NN graph (k):  11
+
+
+Spectral Clustering
+---------------------
+Elapsed time: 0.8121 s
+Peak memory: 1124.56 MiB
+
+Rand index: 0.4546
+Mutual information: 0.6415
+FM: 0.5243
+V-measure: 0.6457
+
+
+HDBSCAN Clustering
+---------------------
+Elapsed time: 1.3906 s
+Peak memory: 1120.65 MiB
+
+Rand index: 0.0760
+Mutual information: 0.3232
+FM: 0.3094
+V-measure: 0.3293
+
+K-MEANS
+----------
+Elapsed time: 3.3292 s
+Peak memory: 1124.89 MiB
+
+Adjusted Rand index: 0.3814
+Mutual information: 0.5155
+FM: 0.4453
+V-measure: 0.5209
+
+MST based indices - Euclidean distance
+---------------------------------------
+Elapsed time: 143.8848 s
+Peak memory: 1230.61 MiB
+Rand index: 0.5128
+Mutual information: 0.6595
+FM: 0.5702
+V-measure: 0.6634
+
+Minimum Information Tree based indices
+---------------------------------------
+Elapsed time: 118.9077 s
+Peak memory: 1239.33 MiB
+Rand index: 0.5055
+Mutual information: 0.6381
+FM: 0.5611
+V-measure: 0.6423
+
+
+Processing texture...
+Number of samples (n):  5500
+Number of features (m):  40
+Number of classes (c):  11
+Number of Neighbors in k-NN graph (k):  12
+
+
+Spectral Clustering
+---------------------
+Elapsed time: 1.0818 s
+Peak memory: 6321.05 MiB
+
+Rand index: 0.5761
+Mutual information: 0.7797
+FM: 0.6327
+V-measure: 0.7805
+
+
+HDBSCAN Clustering
+---------------------
+Elapsed time: 1.1331 s
+Peak memory: 6314.64 MiB
+
+Rand index: 0.1547
+Mutual information: 0.4858
+FM: 0.3735
+V-measure: 0.4868
+
+K-MEANS
+----------
+Elapsed time: 4.5696 s
+Peak memory: 6265.63 MiB
+
+Adjusted Rand index: 0.4509
+Mutual information: 0.6157
+FM: 0.5085
+V-measure: 0.6172
+
+MST based indices - Euclidean distance
+---------------------------------------
+Elapsed time: 685.1718 s
+Peak memory: 6280.73 MiB
+Rand index: 0.6276
+Mutual information: 0.7908
+FM: 0.6733
+V-measure: 0.7916
+
+Minimum Information Tree based indices
+---------------------------------------
+Elapsed time: 649.0236 s
+Peak memory: 132.20 MiB
+Rand index: 0.5307
+Mutual information: 0.7108
+FM: 0.5901
+V-measure: 0.7119
+
