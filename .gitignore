@@ -1,0 +1,6 @@
+/AGENTS.md
+/.vscode/
+__pycache__/
+*.pyc
+.venv/
+venv/
