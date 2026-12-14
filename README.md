@@ -121,7 +121,7 @@ All execution commands below assume the repository root as the working directory
 
 **Files:** [`kmst_first_experiment.py`](kmst_first_experiment.py), [`kmst_second_experiment.py`](kmst_second_experiment.py), [`logger.py`](logger.py).
 
-Both pipelines use the reference neighborhood size $k_0=\operatorname{round}(\log_2 n)$, where $n$ is the retained sample count. Features are converted to numeric representations as required, processed with `numpy.nan_to_num`, and standardized. For more than 50 working features, PCA with 25 components is used **only for descriptor estimation**; graph distances and WCSS/CH are evaluated in the standardized working representation.
+Both pipelines use the reference neighborhood size $k_0=\mathrm{round}(\log_2 n)$, where $n$ is the retained sample count. Features are converted to numeric representations as required, processed with `numpy.nan_to_num`, and standardized. For more than 50 working features, PCA with 25 components is used **only for descriptor estimation**; graph distances and WCSS/CH are evaluated in the standardized working representation.
 
 The number of reference classes supplies the requested cluster count for the MST methods, spectral clustering and k-means. Reference labels also supply the targets for external evaluation. They do not define the descriptor or edge weights. HDBSCAN determines its own cluster count.
 
