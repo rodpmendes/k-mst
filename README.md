@@ -36,6 +36,7 @@ The descriptor is representation-dependent; it is not an intrinsic curvature inv
 - [Neighborhood sensitivity and subsampling](#neighborhood-sensitivity-and-subsampling)
 - [Synthetic experiments](#synthetic-experiments)
 - [Numerical stability and descriptor distribution](#numerical-stability-and-descriptor-distribution)
+- [Descriptor ablation](#descriptor-ablation)
 - [Partition agreement](#partition-agreement)
 - [Archived results](#archived-results)
 - [Statistical analysis](#statistical-analysis)
@@ -74,6 +75,11 @@ The following tree highlights the scripts and result directories used in the exp
 │   ├── kmst_descriptor_analysis.py
 │   ├── kmst_perturbation_analysis.py
 │   └── results/
+├── ablation/
+│   ├── kmst_ablation.py
+│   └── results/
+│       ├── kmst_ablation_20261214_015203_518438.csv
+│       └── kmst_ablation_20261214_015203_518438.txt
 └── partition_agreement/
     ├── kmst_partition_agreement.py
     └── results/
@@ -85,6 +91,7 @@ The following tree highlights the scripts and result directories used in the exp
 | [`sensibility_sampling/`](sensibility_sampling/) | Neighborhood-size sensitivity and variability across sampled subsets |
 | [`synthetic_data/`](synthetic_data/) | Descriptor visualization, controlled clustering experiments and diagnosis of available MST cuts |
 | [`numerical_stability/`](numerical_stability/) | Descriptor distributions and sensitivity to very small input perturbations |
+| [`ablation/`](ablation/) | Descriptor variants, MST topology, cut edges and partition agreement |
 | [`partition_agreement/`](partition_agreement/) | Direct comparison of cluster assignments across algorithms |
 
 ## Installation
@@ -302,6 +309,30 @@ The `kmst_perturbation_analysis_*.csv` file includes five reference rows, 100 pe
 
 Both scripts write CSV/TXT pairs to [`numerical_stability/results/`](numerical_stability/results/). This analysis tests numerical sensitivity under a specified perturbation protocol; it does not establish general robustness to measurement noise or across all datasets.
 
+## Descriptor ablation
+
+[`ablation/kmst_ablation.py`](ablation/kmst_ablation.py) uses the first benchmark's 35 datasets, preprocessing, subsampling (seed 42) and neighborhood size $k_0$. For each dataset, the script computes the normalized descriptor and builds the candidate graph once. Each variant reweights a copy of this graph using the sum of the endpoint scores, extracts an MST and applies the same greedy WCSS/CH cuts.
+
+| Variant | Score assigned to each sample | Runs per dataset |
+| --- | --- | ---: |
+| `constant` | 0.5 at every vertex, preserving Euclidean edge weights and defining the reference tree and partition | 1 |
+| `original` | The sample's normalized k-MST descriptor | 1 |
+| `shuffled` | A random permutation of the original scores, preserving their distribution across the dataset | 20 |
+| `uniform` | An independent draw from the uniform distribution on $[0,1)$ | 20 |
+
+Both randomized variants use seeds 0–19 with `numpy.random.default_rng`. These seeds control the score permutations and uniform draws. Because descriptor estimation uses PCA without an explicit random state when there are more than 50 features, the seeds do not guarantee exact reproduction of the original descriptor. The archived batch completed all **1,470 runs** with `status=OK` (42 per dataset).
+
+```bash
+python ablation/kmst_ablation.py
+```
+
+ARI, AMI, FM and VM measure agreement with the reference classes. Separately, `partition_agreement_ari` compares each partition with the `constant` partition. The script compares undirected MST edge sets and cut edge sets against their respective `constant` references. It counts shared edges and reference edges missing from the variant, expressing changes as a percentage of the corresponding reference set. Interclass edges connect different reference classes and are counted over the entire MST before cutting.
+
+Each invocation writes a timestamped pair to [`ablation/results/`](ablation/results/). The archived files are:
+
+- [`kmst_ablation_20261214_015203_518438.csv`](ablation/results/kmst_ablation_20261214_015203_518438.csv) contains one row per run with dataset metadata, variant, seed (blank for `constant` and `original`), external scores, MST and cut comparisons, the list of cut edges, partition agreement, interclass edge counts and percentages, status and error details.
+- [`kmst_ablation_20261214_015203_518438.txt`](ablation/results/kmst_ablation_20261214_015203_518438.txt) records the environment, protocol, preparation time per dataset, individual results, elapsed seconds per run and a process RSS reading in MiB after each run.
+
 ## Partition agreement
 
 [`partition_agreement/kmst_partition_agreement.py`](partition_agreement/kmst_partition_agreement.py) performs a separate targeted experiment on `GLI`, `AP_Breast_Kidney`, `AP_Colon_Kidney` and `AP_Colon_Prostate`, using the second benchmark's UMAP configurations (80 components for GLI, 100 for the AP datasets, seed 42).
@@ -338,6 +369,7 @@ The following CSVs identify the completed recorded runs. Record counts exclude h
 | [`results_synthetic_partitions_20261214_021320_498370.csv`](synthetic_data/results/results_synthetic_partitions_20261214_021320_498370.csv) | 105,000 |
 | [`kmst_descriptor_analysis_20261214_033609_067485.csv`](numerical_stability/results/kmst_descriptor_analysis_20261214_033609_067485.csv) | 35 |
 | [`kmst_perturbation_analysis_20261214_034720_231840.csv`](numerical_stability/results/kmst_perturbation_analysis_20261214_034720_231840.csv) | 106 |
+| [`kmst_ablation_20261214_015203_518438.csv`](ablation/results/kmst_ablation_20261214_015203_518438.csv) | 1,470 |
 | [`partition_agreement_20261214_081248_150710.csv`](partition_agreement/results/partition_agreement_20261214_081248_150710.csv) | 412 |
 
 Use CSV precision for numerical analyses rather than rounded values printed in logs. Check `status` and/or `error` fields where present, and treat blank fields as unavailable or inapplicable, not as zero. Keep historical manuscript tables, archived benchmark reruns and targeted analyses distinct: identical protocols do not imply identical numerical results for every execution.
@@ -349,6 +381,7 @@ The manuscript uses paired comparisons at the dataset level for real-world bench
 - **First benchmark:** two-sided Wilcoxon signed-rank tests comparing k-MST with Euclidean MST, with Holm correction across the four external metrics.
 - **Second benchmark:** Friedman omnibus tests comparing k-MST, spectral clustering, HDBSCAN and k-means for each metric, followed by paired two-sided Wilcoxon signed-rank tests comparing k-MST with each of the three baselines. Holm correction is performed separately within each metric for these three comparisons.
 - **Zero differences:** the second benchmark's reported comparisons use Pratt's convention, which includes zeros in the ranking but excludes their signed contributions. A supplementary comparison with the conventional Wilcoxon procedure that removes zeros examines sensitivity to this choice. The analysis of the archived second run uses a zero-difference tolerance of $10^{-14}$.
+- **Descriptor ablation.** For each dataset and metric, the analysis averages the 20 runs of each randomized variant separately. The 35 datasets serve as paired units for two-sided Wilcoxon signed-rank tests comparing `original` with `constant`, `shuffled` and `uniform`. Holm correction covers all 12 comparisons (three controls × four metrics). The analysis uses a tolerance of $10^{-12}$ to identify zero differences and checks both Pratt’s convention and the convention of discarding zeros before ranking.
 - **Additional analyses:** UMAP-stratified comparisons distinguish datasets with and without UMAP; they do not establish its causal effect. Synthetic paired comparisons use the corresponding realizations as pairs.
 
 The experiment CSVs supply the observations for these analyses. The statistical procedures described here are manuscript-level analyses; the execution commands above do not imply that a separate script automatically generates the statistical tables.
